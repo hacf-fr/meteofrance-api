@@ -1,7 +1,6 @@
 """Client for the Météo-France REST API."""
 
 from .const import COASTAL_DEPARTMENT_LIST
-from .const import METEOFRANCE_API_TOKEN
 from .const import METEOFRANCE_API_URL
 from .model import CurrentPhenomenons
 from .model import Forecast
@@ -302,7 +301,8 @@ class MeteoFranceClient:
         """
         # Return directly the URL of the gif image
         return (
-            f"{METEOFRANCE_API_URL}/v3/warning/thumbnail?&token={METEOFRANCE_API_TOKEN}"
+            f"{METEOFRANCE_API_URL}/v3/warning/thumbnail"
+            f"?&token={self.session.access_token}"
             f"&domain={domain}"
         )
 
@@ -360,7 +360,7 @@ class MeteoFranceClient:
             f"{METEOFRANCE_API_URL}/v2/report"
             f"?domain={domain}"
             f"&report_type=observation&report_subtype=image%20du%20jour&format=jpg"
-            f"&token={METEOFRANCE_API_TOKEN}"
+            f"&token={self.session.access_token}"
         )
 
         return PictureOfTheDay({"image_url": image_url, "description": resp.text})
