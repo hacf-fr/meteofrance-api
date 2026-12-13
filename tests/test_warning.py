@@ -74,6 +74,18 @@ def test_thumbnail() -> None:
     )
 
 
+def test_thumbnail_custom_token() -> None:
+    """Test thumbnail URL uses custom access token when configured."""
+    client = MeteoFranceClient(access_token="custom_token")
+
+    thumbnail_url = client.get_warning_thumbnail(domain="31")
+
+    assert thumbnail_url == (
+        "https://webservice.meteofrance.com/v3/warning/thumbnail"
+        "?&token=custom_token&domain=31"
+    )
+
+
 @pytest.mark.parametrize(
     ("dep", "res_coastal", "res_avalanche"),
     [("13", True, False), ("32", False, False), ("74", False, True)],
