@@ -37,7 +37,7 @@ pytest = "9.2.0"
 requests_mock = "1.12.1"
 coverage = {extras = ["toml"], version = "7.18.0"}
 pip-audit = "2.10.1"
-mypy = "2.4.1"
+mypy = "2.5.0"
 typeguard = "4.7.0"
 pre-commit = "4.7.0"
 ruff = "0.17.6"
